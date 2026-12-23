@@ -1,5 +1,7 @@
 # BloodBridge
 
+<p align="center"><img src="assets/bloodbridge-mascot.png" width="200" alt="BloodBridge mascot, a friendly crimson bridge-shaped robot with connector arms"></p>
+
 Bring a Blood component into an existing Python or Go project, without rewriting the application.
 
 BloodBridge is a small, independent binding generator for Blood's native C ABI. It takes a **trusted C header and shared library emitted together by the Blood compiler**, validates an explicitly selected ABI subset, then produces a native C shim and ready-to-import Python and Go bindings.
