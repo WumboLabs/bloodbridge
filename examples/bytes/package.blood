@@ -1,0 +1,1 @@
+Package { name: "bridge", ffi: Ffi { symbols: ["bridge_add", "bridge_count", "bridge_div", "bridge_equal", "bridge_value", "bridge_echo_i8", "bridge_echo_u8", "bridge_echo_i16", "bridge_echo_u16", "bridge_echo_i32", "bridge_echo_u32", "bridge_echo_i64", "bridge_echo_u64"] } }

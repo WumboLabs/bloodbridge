@@ -1,0 +1,8 @@
+Ran 18 tests in 0.001s
+OK
+blood 0.0.19 (#5e13f0cd, store vintage #c0ae8ad1)
+C: six native calls, including documented trap and recovery PASS
+Python: 500 differential byte-count cases + 400 threaded byte/maths/trap cycles + boundary/type cases PASS
+go version go1.26.12-X:nodwarf5 linux/amd64
+Go: 500 differential byte-count cases + 400 concurrent byte/maths/trap cycles + boundary cases PASS
+Native ABI coverage, downstream C/Python/Go, unsupported symbol and no-overwrite behavior PASS.

@@ -1,0 +1,39 @@
+namespace bridge
+@export("bridge_add")
+pub fn add(a: i64, b: i64) -> i64 { a + b }
+@export("bridge_count")
+pub fn count(s: [u8], needle: u8) -> u64 {
+    let count = 0u64
+    for v in s {
+        if v == needle { count = count + 1 }
+    }
+    count
+}
+@export("bridge_div")
+pub fn divide(a: i64, b: i64) -> i64 { a / b }
+@export("bridge_equal")
+pub fn equal(a: [u8], b: [u8]) -> u8 {
+    if a.len() != b.len() { return 0 }
+    for i in 0..a.len() {
+        if a[i] != b[i] { return 0 }
+    }
+    1
+}
+@export("bridge_value")
+pub fn value() -> u64 { 42 }
+@export("bridge_echo_i8")
+pub fn echo_i8(n: i8) -> i8 { n }
+@export("bridge_echo_u8")
+pub fn echo_u8(n: u8) -> u8 { n }
+@export("bridge_echo_i16")
+pub fn echo_i16(n: i16) -> i16 { n }
+@export("bridge_echo_u16")
+pub fn echo_u16(n: u16) -> u16 { n }
+@export("bridge_echo_i32")
+pub fn echo_i32(n: i32) -> i32 { n }
+@export("bridge_echo_u32")
+pub fn echo_u32(n: u32) -> u32 { n }
+@export("bridge_echo_i64")
+pub fn echo_i64(n: i64) -> i64 { n }
+@export("bridge_echo_u64")
+pub fn echo_u64(n: u64) -> u64 { n }

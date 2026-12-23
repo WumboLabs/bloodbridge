@@ -1,0 +1,3 @@
+Exact copied 0.0.20 native library, original header and shim digests verified.
+Python: 500 differential byte-count cases + 400 threaded byte/maths/trap cycles + boundary/type cases PASS
+Python 3.14.11, Fedora 44 x86_64.

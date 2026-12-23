@@ -1,0 +1,104 @@
+{
+  "schema": "bloodbridge/1",
+  "version": "0.1.0",
+  "native_library": "libbridge.so",
+  "go_module": "example.local/native/component",
+  "native_sha256": "ea0eab108f66156051d0201d5ee326bc0b43f8e903e5fa6e9e5431a9f73f1a82",
+  "header_sha256": "fac846bfd8178bd699933b41fa5db4a31f36c973de5d6ce5af04f9b7a68f92a1",
+  "shim_sha256": "6707f7a94460e74fabb2eb4eb7051eaaf631a937603ec603d2eec6d61176e9d6",
+  "functions": [
+    {
+      "name": "bridge_add",
+      "returns": "int64_t",
+      "parameters": [
+        "int64_t",
+        "int64_t"
+      ]
+    },
+    {
+      "name": "bridge_count",
+      "returns": "uint64_t",
+      "parameters": [
+        "bytes",
+        "uint8_t"
+      ]
+    },
+    {
+      "name": "bridge_div",
+      "returns": "int64_t",
+      "parameters": [
+        "int64_t",
+        "int64_t"
+      ]
+    },
+    {
+      "name": "bridge_equal",
+      "returns": "uint8_t",
+      "parameters": [
+        "bytes",
+        "bytes"
+      ]
+    },
+    {
+      "name": "bridge_value",
+      "returns": "uint64_t",
+      "parameters": []
+    },
+    {
+      "name": "bridge_echo_i8",
+      "returns": "int8_t",
+      "parameters": [
+        "int8_t"
+      ]
+    },
+    {
+      "name": "bridge_echo_u8",
+      "returns": "uint8_t",
+      "parameters": [
+        "uint8_t"
+      ]
+    },
+    {
+      "name": "bridge_echo_i16",
+      "returns": "int16_t",
+      "parameters": [
+        "int16_t"
+      ]
+    },
+    {
+      "name": "bridge_echo_u16",
+      "returns": "uint16_t",
+      "parameters": [
+        "uint16_t"
+      ]
+    },
+    {
+      "name": "bridge_echo_i32",
+      "returns": "int32_t",
+      "parameters": [
+        "int32_t"
+      ]
+    },
+    {
+      "name": "bridge_echo_u32",
+      "returns": "uint32_t",
+      "parameters": [
+        "uint32_t"
+      ]
+    },
+    {
+      "name": "bridge_echo_i64",
+      "returns": "int64_t",
+      "parameters": [
+        "int64_t"
+      ]
+    },
+    {
+      "name": "bridge_echo_u64",
+      "returns": "uint64_t",
+      "parameters": [
+        "uint64_t"
+      ]
+    }
+  ]
+}
