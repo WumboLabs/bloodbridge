@@ -6,7 +6,7 @@ Bring a Blood component into an existing Python or Go project, without rewriting
 
 BloodBridge is a small, independent binding generator for Blood's native C ABI. It takes a **trusted C header and shared library emitted together by the Blood compiler**, validates an explicitly selected ABI subset, then produces a native C shim and ready-to-import Python and Go bindings.
 
-**Status: v0.1.1 experimental packaging release.** Independently qualified on Fedora 44 x86-64 with Blood 0.0.19 and 0.0.20. This is not a compiler, package manager, runtime sandbox, production-safety claim, or performance benchmark.
+**Status: v0.1.1 experimental packaging release.** Independently qualified on Fedora 44 x86-64 with Blood 0.0.19 and 0.0.20. A subsequent compatibility check of the same v0.1.1 source also passed on Blood 0.0.21; Blood 0.0.22 has not yet been qualified. This is not a compiler, package manager, runtime sandbox, production-safety claim, or performance benchmark.
 
 ## Why?
 
@@ -16,7 +16,7 @@ The C shim checks the embedding runtime's trap status immediately on the calling
 
 ## Requirements
 
-- Linux ELF, qualified on x86-64 Fedora 44. Blood 0.0.19 or 0.0.20 with the matching support files and toolchain; [official release](https://github.com/anomalyco/blood/releases).
+- Linux ELF, qualified on x86-64 Fedora 44. Blood 0.0.19, 0.0.20, or 0.0.21 with the matching support files and toolchain; [official release](https://github.com/anomalyco/blood/releases).
 - Python 3.11+ for the generator and Python consumer. Standard library only.
 - C compiler and linker (Clang and GCC tested). Go 1.23+ with cgo for the optional Go consumer (Go 1.26.12 tested).
 - Dependencies of the specific native Blood library must be present on the target machine.
