@@ -14,13 +14,6 @@ export BLOOD_TOOLCHAIN=local GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local
 export CGO_ENABLED=1 CC="$cc"
 export GOCACHE=${GOCACHE:-"$work/gocache"} GOPATH=${GOPATH:-"$work/gopath"}
 go=${BLOODBRIDGE_GO:-go}
-bridge() {
-    if [ -n "${BLOODBRIDGE_CLI:-}" ]; then
-        "$BLOODBRIDGE_CLI" "$@"
-    else
-        python3 -B "$repo/bloodbridge.py" "$@"
-    fi
-}
 cd "$repo"
 python3 -B -m unittest discover -s tests -v
 cp examples/bytes/*.blood "$work"
@@ -29,7 +22,7 @@ cd "$work"
 "$blood" build bridge --release --emit cdylib --emit-header bridge.h -o libbridge.so
 set -- --function bridge_add --function bridge_count --function bridge_div --function bridge_equal --function bridge_value
 for t in i8 u8 i16 u16 i32 u32 i64 u64; do set -- "$@" --function "bridge_echo_$t"; done
-bridge --header bridge.h --library libbridge.so "$@" --out generated --cc "$cc" --go-module example.local/native/component
+python3 -B "$repo/bloodbridge.py" --header bridge.h --library libbridge.so "$@" --out generated --cc "$cc" --go-module example.local/native/component
 mkdir exported consumer
 mv generated exported/blood_component
 module="$work/exported/blood_component"
@@ -45,13 +38,13 @@ printf 'module local.consumer\n\ngo 1.23\n\nrequire example.local/native/compone
 cd "$work"
 cp bridge.h incompatible.h
 sed -i '/extern int32_t blood_thread_enter/i extern uint64_t bridge_missing(void);' incompatible.h
-if bridge --header incompatible.h --library libbridge.so --function bridge_missing --out bad --cc "$cc"; then
+if python3 -B "$repo/bloodbridge.py" --header incompatible.h --library libbridge.so --function bridge_missing --out bad --cc "$cc"; then
     echo "Unexpected unmatched-symbol success." >&2; exit 1
 fi
 test ! -e bad
 # Existing output must remain unchanged.
 before=$(sha256sum "$module/bloodbridge.json")
-if bridge --header bridge.h --library libbridge.so --function bridge_add --out "$module" --cc "$cc"; then
+if python3 -B "$repo/bloodbridge.py" --header bridge.h --library libbridge.so --function bridge_add --out "$module" --cc "$cc"; then
     echo "Unexpected overwrite." >&2; exit 1
 fi
 test "$(sha256sum "$module/bloodbridge.json")" = "$before"
