@@ -1,0 +1,5 @@
+Package {
+    name: "bridge_art"
+    version: "0.1.0"
+    entry: "bridge_art.main"
+}

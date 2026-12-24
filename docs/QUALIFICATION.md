@@ -1,5 +1,5 @@
 # Qualification record
-December 23, 2026. Source-only v0.1.0 candidate; no external publication.
+December 23, 2026. Original v0.1.0 qualification record (source-only release).
 
 ## Actual matrix
 Fedora 44 x86-64, glibc 2.43, Python 3.14.11, Clang 22.1.8, Go 1.26.12. The tested Blood toolchains were previously verified official release binaries. The entire source build, generation and downstream tests were run in isolated CPU-only workspaces without network egress. A separate C/Go compiler and copied Python package check are below.
@@ -36,3 +36,11 @@ Common observed generated header SHA-256: `fac846bfd8178bd699933b41fa5db4a31f36c
 
 ## Limits
 No broader OS/architecture claims. An available Ubuntu 24.04 host lacked the required existing Clang, Go and isolation tooling; no installation was performed. No macOS, Windows, ARM, Node, mutable buffers, pointers/structs/floats/callbacks or multiple-library composition tests are claimed. Sanitizer and PGO build use remain distinct upstream compiler issues on Fedora; this candidate does not claim to fix them. No production CAST or PlanFerry integration, real user records, security audit or performance claim. See ABI.md.
+
+## v0.1.1 packaging qualification
+
+The distribution adds a standard Python console entry point and changes the version only; the native ABI and behavior are unchanged. The wheel contains only the generator, entry point, metadata and MIT license. It has no runtime Python dependencies. The source distribution includes the source, native tests, docs and artwork source, without private artifacts.
+
+On Fedora 44 x86-64 two independently isolated tool installations from the wheel were exercised: uv and pipx. The installed command reported 0.1.1 and both matched compiler identities above. The complete existing native qualification suite was exercised via the installed command: Blood 0.0.19 with uv, Blood 0.0.20 with pipx; all 18 source regressions and downstream C, Python and Go checks passed per release, including each 500-case differential and 400-cycle concurrent consumer, missing symbols and existing output preservation. No runtime dependency, toolchain, or global configuration was installed. The generator still requires a trusted matching Blood-produced header/library and a C compiler.
+
+The packaging artwork was produced by a separate Blood 0.0.20 executable (test PASS, check PASS, zero lint findings, release build PASS). The SVG source and generated SVG documents are included; the art generator is not part of the wheel.
