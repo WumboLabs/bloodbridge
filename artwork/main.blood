@@ -1,0 +1,84 @@
+namespace bridge_art
+
+pub fn mascot() -> str {
+    """
+    <defs>
+      <linearGradient id="red" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#fb4b50"/><stop offset=".5" stop-color="#e31e35"/><stop offset="1" stop-color="#850f23"/></linearGradient>
+      <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#252831"/><stop offset="1" stop-color="#0b0c10"/></linearGradient>
+      <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#49505d"/><stop offset="1" stop-color="#191c24"/></linearGradient>
+    </defs>
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M83 256 C133 152 194 88 256 88 C318 88 379 152 429 256" stroke="#7f1023" stroke-width="35" fill="none"/>
+      <path d="M83 256 C133 152 194 88 256 88 C318 88 379 152 429 256" stroke="url(#red)" stroke-width="27" fill="none"/>
+      <path d="M144 170V254 M186 122V222 M326 122V222 M368 170V254" stroke="#b9162e" stroke-width="17"/>
+      <rect x="196" y="67" width="120" height="85" rx="24" fill="url(#red)" stroke="#7f1023" stroke-width="5"/>
+      <path d="M241 123l15 -28 M262 123l15 -28" stroke="#fff6e2" stroke-width="11"/>
+      <path d="M78 257H142 C176 182 214 159 256 159 C298 159 336 182 370 257H434 L418 341H350 C345 282 315 245 256 245 C197 245 167 282 162 341H94Z" fill="url(#red)" stroke="#7f1023" stroke-width="7"/>
+      <path d="M177 238 Q202 178 256 178 Q310 178 335 238Z" fill="url(#face)" stroke="#6a1020" stroke-width="5"/>
+      <path d="M213 220q0 -16 14 -16t14 16 M271 220q0 -16 14 -16t14 16" stroke="#fff6e2" stroke-width="8" fill="none"/>
+      <g fill="#ecdcb9" stroke="#7b634a" stroke-width="3"><rect x="21" y="241" width="49" height="13" rx="6"/><rect x="21" y="266" width="49" height="13" rx="6"/><rect x="442" y="241" width="49" height="13" rx="6"/><rect x="442" y="266" width="49" height="13" rx="6"/></g>
+      <g fill="url(#face)" stroke="#ee3043" stroke-width="6"><rect x="48" y="222" width="70" height="77" rx="18"/><rect x="394" y="222" width="70" height="77" rx="18"/></g>
+      <g stroke="#fff6e2" stroke-width="5" fill="none"><path d="M83 240v10m-12 0h24v13l-8 9h-8l-8 -9Z"/><path d="M429 240v10m-12 0h24v13l-8 9h-8l-8 -9Z"/></g>
+      <g fill="url(#metal)" stroke="#0a0c10" stroke-width="4"><rect x="88" y="324" width="83" height="20" rx="8"/><rect x="341" y="324" width="83" height="20" rx="8"/></g>
+      <path d="M86 345H173L206 409Q209 427 189 436H51Q32 427 39 410Z M339 345H426L473 410Q480 427 461 436H323Q303 427 306 409Z" fill="url(#red)" stroke="#7f1023" stroke-width="5"/>
+      <path d="M42 417H202L206 431Q206 443 190 443H52Q37 443 37 431Z M310 417H470L475 431Q475 443 460 443H322Q306 443 306 431Z" fill="url(#metal)" stroke="#11131a" stroke-width="4"/>
+      <path d="M93 390H150 M362 390H419" stroke="#fff6e2" stroke-width="8"/>
+    </g>
+    """
+}
+
+pub fn badge() -> str {
+    let svg = "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'>"
+    svg.push(mascot())
+    svg.push("</svg>")
+    svg
+}
+
+pub fn release_card() -> str {
+    let svg = """
+    <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17191f"/><stop offset="1" stop-color="#0b0d11"/></linearGradient>
+      <radialGradient id="halo"><stop stop-color="#bd1834" stop-opacity=".30"/><stop offset="1" stop-color="#bd1834" stop-opacity="0"/></radialGradient>
+      <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ececf4" stroke-opacity=".045" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="1600" height="900" fill="url(#bg)"/>
+    <rect width="1600" height="900" fill="url(#grid)"/>
+    <circle cx="1240" cy="430" r="420" fill="url(#halo)"/>
+    <rect x="48" y="48" width="1504" height="804" rx="30" fill="none" stroke="#3c414b" stroke-width="2"/>
+    <g font-family="DejaVu Sans, sans-serif">
+      <rect x="91" y="94" width="290" height="45" rx="22.5" fill="#331921" stroke="#a82a3d"/>
+      <text x="111" y="123" fill="#ff8b96" font-size="21" font-weight="bold" letter-spacing="2">PACKAGING RELEASE</text>
+      <text x="88" y="234" font-size="82" font-weight="bold" letter-spacing="-4"><tspan fill="#f54b58">BLOOD</tspan><tspan fill="#f8f8fb">BRIDGE</tspan></text>
+      <text x="90" y="296" fill="#a6adb9" font-size="29" font-weight="bold" letter-spacing="1">v0.1.1 / INSTALL IN ONE COMMAND</text>
+      <text x="90" y="382" fill="#f1f2f7" font-size="40" font-weight="bold">Native Blood. Existing apps.</text>
+      <text x="90" y="436" fill="#b7becb" font-size="27">No source archive to unpack.</text>
+      <rect x="87" y="493" width="800" height="157" rx="18" fill="#101319" stroke="#414857" stroke-width="2"/>
+      <circle cx="115" cy="523" r="6" fill="#f54b58"/><circle cx="136" cy="523" r="6" fill="#c4a25d"/><circle cx="157" cy="523" r="6" fill="#629c79"/>
+      <text x="113" y="574" fill="#a5aebf" font-family="DejaVu Sans Mono, monospace" font-size="25">pipx or uv  ·  Official release wheel</text>
+      <text x="113" y="620" fill="#f8f8fb" font-family="DejaVu Sans Mono, monospace" font-size="28">bloodbridge --version<tspan x="669" fill="#f54b58">→ 0.1.1</tspan></text>
+      <g font-size="22" font-weight="bold"><text x="90" y="712" fill="#f1f2f7">PYTHON / GO</text><text x="290" y="712" fill="#b7becb">ZERO PYTHON RUNTIME DEPS</text></g>
+      <text x="90" y="755" fill="#929cab" font-size="22">Blood compiler and C toolchain required. Linux tested.</text>
+      <path d="M89 786H1510" stroke="#333a46" stroke-width="2"/>
+      <text x="90" y="822" fill="#a4aebb" font-size="22">github.com/WumboLabs/bloodbridge</text>
+      <text x="1510" y="822" text-anchor="end" fill="#fb6873" font-size="22" font-weight="bold">VECTOR ART BUILT WITH BLOOD</text>
+    </g>
+    <g transform="translate(940,133) scale(1.12)">
+    """
+    svg.push(mascot())
+    svg.push("</g></svg>")
+    svg
+}
+
+pub fn main() needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.write_text("bloodbridge-packaging.svg", release_card())?
+    std.sys.write_text("bloodbridge-vector-mascot.svg", badge())?
+}
+
+test "both artwork documents are SVG" {
+    assert badge().starts_with("<svg")
+    assert badge().ends_with("</svg>")
+    assert release_card().contains("BLOOD")
+    assert release_card().contains("bloodbridge --version")
+    assert release_card().contains(mascot())
+}

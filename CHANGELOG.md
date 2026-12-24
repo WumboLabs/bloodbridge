@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-23)
+
+- Standard Python distribution with a `bloodbridge` console command and no runtime Python dependencies.
+- Install from the release wheel using pipx or uv, without unpacking a source archive.
+- No change to the supported Blood ABI, generator behavior, or native runtime requirements.
+
 ## 0.1.0 (2026-12-23)
 
 - Generate C shim, importable Python package, and local Go cgo module from selected compiler-generated fixed-width integer and read-only byte-slice exports.

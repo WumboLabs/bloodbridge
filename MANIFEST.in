@@ -1,0 +1,7 @@
+include LICENSE README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md
+include assets/bloodbridge-mascot.png
+recursive-include docs *.md *.txt *.json
+recursive-include examples *.blood
+include tests/*.py tests/*.sh tests/*.c tests/*.go
+include assets/*.svg
+include artwork/*.blood artwork/README.md

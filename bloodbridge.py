@@ -12,7 +12,7 @@ import sys
 import tempfile
 from dataclasses import dataclass
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 INTEGER = {
     "int8_t": ("c_int8", "int8", 8, True), "uint8_t": ("c_uint8", "uint8", 8, False),
     "int16_t": ("c_int16", "int16", 16, True), "uint16_t": ("c_uint16", "uint16", 16, False),
