@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 (2026-12-27)
+
+- Rewrite selected-export parsing, C/Python/Go generation, CLI, staging, compiler
+  invocation and manifest hashing in Blood.
+- Keep the prior Python implementation only as a differential regression oracle.
+- Build a native executable instead of a Python wheel; preserve v0.1.1 publicly.
+
 ## 0.1.1 (2026-12-23)
 
 - Standard Python distribution with a `bloodbridge` console command and no runtime Python dependencies.

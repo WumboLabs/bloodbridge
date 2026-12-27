@@ -6,7 +6,7 @@ Bring a Blood component into an existing Python or Go project, without rewriting
 
 BloodBridge is a small, independent binding generator for Blood's native C ABI. It takes a **trusted C header and shared library emitted together by the Blood compiler**, validates an explicitly selected ABI subset, then produces a native C shim and ready-to-import Python and Go bindings.
 
-**Status: v0.1.1 experimental packaging release.** Independently qualified on Fedora 44 x86-64 with Blood 0.0.19 and 0.0.20. A subsequent compatibility check of the same v0.1.1 source also passed on Blood 0.0.21; Blood 0.0.22 has not yet been qualified. This is not a compiler, package manager, runtime sandbox, production-safety claim, or performance benchmark.
+**Status: v0.2.0, experimental Blood-native release.** The generator itself is now written in Blood. Generated C/Python/Go interoperability code remains in the appropriate consumer language. Native generator qualified on Fedora 44 x86-64 using Blood 0.0.23; the historical v0.1.1 Python package remains available unchanged. Historical v0.1.1 compatibility passed with Blood 0.0.19, 0.0.20, 0.0.21 and 0.0.23; 0.0.22 was not qualified. This is not a compiler, package manager, runtime sandbox, production-safety claim, or performance benchmark.
 
 ## Why?
 
@@ -16,37 +16,40 @@ The C shim checks the embedding runtime's trap status immediately on the calling
 
 ## Requirements
 
-- Linux ELF, qualified on x86-64 Fedora 44. Blood 0.0.19, 0.0.20, or 0.0.21 with the matching support files and toolchain; [official release](https://github.com/anomalyco/blood/releases).
-- Python 3.11+ for the generator and Python consumer. Standard library only.
+- Linux ELF, qualified on x86-64 Fedora 44. Blood 0.0.23 with the matching support files and toolchain for building this release; [official release](https://github.com/anomalyco/blood/releases).
+- Python 3.11+ only for the optional Python consumer and regression tests. The native generator does not run Python.
 - C compiler and linker (Clang and GCC tested). Go 1.23+ with cgo for the optional Go consumer (Go 1.26.12 tested).
 - Dependencies of the specific native Blood library must be present on the target machine.
 
-The generator has no third-party runtime Python dependencies. It does not install Blood, download native dependencies or modify global configuration. Compile trusted Blood source first with the official compiler.
+The generator is a compiled Blood executable and has no Python runtime dependency. It does not install Blood, download native dependencies or modify global configuration. Compile trusted Blood source first with the official compiler.
 
-## Install
+## Install or build the native generator
 
-For an isolated command-line installation, use the official release wheel (no manual archive extraction):
+Download the Linux x86-64 archive and SHA256SUMS from the [v0.2.0 release](https://github.com/WumboLabs/bloodbridge/releases/tag/v0.2.0), verify the checksum, extract, and run the included executable from its directory. The binary was built and qualified on Fedora 44 x86-64 (glibc 2.43); other systems are unqualified.
+
+To build from the v0.2.0 source checkout with the verified Blood compiler available:
 
 ```sh
-pipx install https://github.com/WumboLabs/bloodbridge/releases/download/v0.1.1/bloodbridge-0.1.1-py3-none-any.whl
-bloodbridge --version
+mkdir -p build
+./build-native.sh /absolute/path/to/blood "$PWD/build/bloodbridge"
+./build/bloodbridge --version
 ```
 
-Alternatively, install with `uv tool install` using that same wheel URL, or use pip inside an existing Python virtual environment. The wheel contains only the generator; Blood and a C toolchain must already be available. The Python wheel itself is platform-independent, but native binding generation is Linux-only.
+This builds a local executable without installing anything globally. Place it on PATH only if you deliberately want to use it. The published v0.1.1 wheel is unchanged and is not the native release. The old Python source exists solely as a differential test oracle in `tests/oracle/`.
 
 ## Quick start
 
-Use your own compiler-generated header and matching library. For the runnable example below, get the examples from the tagged source checkout:
+Use your own compiler-generated header and matching library. For the runnable example below, use the examples from this release checkout:
 
 ```sh
-git clone --depth 1 --branch v0.1.1 https://github.com/WumboLabs/bloodbridge.git
-project="$PWD/bloodbridge"
+project="$PWD"
+bridge="$project/build/bloodbridge"
 work=$(mktemp -d)
 cp "$project"/examples/bytes/*.blood "$work/"
 cd "$work"
 blood build bridge --release --emit cdylib --emit-header bridge.h -o libbridge.so
 
-bloodbridge \
+"$bridge" \
   --header bridge.h --library libbridge.so \
   --function bridge_count --function bridge_add --function bridge_div \
   --out blood_component --go-module example.local/native/component
@@ -101,7 +104,7 @@ func main() {
 
 `GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local CGO_ENABLED=1 go run .`
 
-The module builds against the local generated shared shim, using a build-time package-directory RUNPATH. Rebuild on the destination before redistributing a Go consumer. Packaging a relocatable Go executable is outside v0.1.
+The module builds against the local generated shared shim, using a build-time package-directory RUNPATH. Rebuild on the destination before redistributing a Go consumer. Packaging a relocatable Go executable is outside the supported scope.
 
 ## What is supported?
 
@@ -112,7 +115,7 @@ The module builds against the local generated shared shim, using a build-time pa
 | No-argument scalar functions | yes | yes |
 | Native trap status | `BloodError` | returned `error` |
 
-Explicitly unsupported: floats, bools, structs, C strings, mutable buffers, pointer returns, callbacks, varargs, generic and arbitrary C declarations, multiple independent Blood libraries in one process, macOS/Windows/WASM, Node, distribution of generated native bindings as wheels or binaries. Unsupported selected signatures fail generation rather than being guessed. One generated package per process for v0.1.
+Explicitly unsupported: floats, bools, structs, C strings, mutable buffers, pointer returns, callbacks, varargs, generic and arbitrary C declarations, multiple independent Blood libraries in one process, macOS/Windows/WASM, Node, distribution of generated native bindings as wheels or binaries. Unsupported selected signatures fail generation rather than being guessed. One generated package per process for this release.
 
 See [ABI and limitations](https://github.com/WumboLabs/bloodbridge/blob/v0.1.1/docs/ABI.md) for assumptions and trust boundaries.
 
@@ -125,7 +128,7 @@ CC=clang tests/qualify.sh /absolute/path/to/trusted/blood "$work"
 
 This is the actual test entry point. It compiles 13 Blood exports, generates the wrappers, relocates the generated package, then runs independent C, Python and Go consumers. It tests empty and binary inputs, integer boundaries, multiple byte slices, native trap reporting and post-trap recovery, concurrent consumers and missing-symbol/no-overwrite behavior. The suite installs nothing. The test was executed in isolated offline workspaces, not on production applications.
 
-Read [qualification results](https://github.com/WumboLabs/bloodbridge/blob/v0.1.1/docs/QUALIFICATION.md). These are correctness and portability observations on the stated systems, not speed measurements or a promise of universal ABI compatibility.
+Read [native generator qualification](docs/NATIVE-PORT.md) and the historical [v0.1.1 qualification](docs/QUALIFICATION.md). These are correctness and portability observations on the stated systems, not speed measurements or a promise of universal ABI compatibility.
 
 ## Project status
 

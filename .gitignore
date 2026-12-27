@@ -7,3 +7,4 @@ __pycache__/
 /artwork/.blood/
 /artwork/render-art
 /artwork/bloodbridge-*.svg
+/native/.blood/

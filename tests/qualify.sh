@@ -18,11 +18,15 @@ bridge() {
     if [ -n "${BLOODBRIDGE_CLI:-}" ]; then
         "$BLOODBRIDGE_CLI" "$@"
     else
-        python3 -B "$repo/bloodbridge.py" "$@"
+        "$work/bloodbridge-native" "$@"
     fi
 }
 cd "$repo"
-python3 -B -m unittest discover -s tests -v
+PYTHONPATH="$repo/tests/oracle" python3 -B -m unittest discover -s tests -v
+sh "$repo/tests/verify-core.sh" "$blood"
+if [ -z "${BLOODBRIDGE_CLI:-}" ]; then
+    sh "$repo/build-native.sh" "$blood" "$work/bloodbridge-native"
+fi
 cp examples/bytes/*.blood "$work"
 cd "$work"
 "$blood" --version
@@ -56,3 +60,5 @@ if bridge --header bridge.h --library libbridge.so --function bridge_add --out "
 fi
 test "$(sha256sum "$module/bloodbridge.json")" = "$before"
 echo "Native ABI coverage, downstream C/Python/Go, unsupported symbol and no-overwrite behavior PASS."
+native_cli=${BLOODBRIDGE_CLI:-"$work/bloodbridge-native"}
+python3 -B "$repo/tests/verify-package.py" "$work" "$native_cli" "$cc"
