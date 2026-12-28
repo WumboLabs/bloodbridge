@@ -1,1 +1,1 @@
-Package { name: "nativebridge", version: "0.1.0", entry: "nativebridge.main" }
+Package { name: "nativebridge", version: "0.2.0", toolchain: "0.0.23", entry: "nativebridge.main" }

@@ -106,6 +106,12 @@ func main() {
 
 The module builds against the local generated shared shim, using a build-time package-directory RUNPATH. Rebuild on the destination before redistributing a Go consumer. Packaging a relocatable Go executable is outside the supported scope.
 
+## Native trust boundary
+
+- **FFI:** The example package exports explicitly selected Blood functions through the compiler's C ABI. The generated shim calls the matching native library; Python uses ctypes and Go uses cgo. This native boundary is the purpose of BloodBridge, not an isolated or audited execution environment.
+- **Compiler execution:** The generator invokes the operator-selected C compiler (`--cc`, default `cc`) directly with a structured argument vector, not a shell command. Build flags are fixed and the linked library's basename is constrained to `lib[A-Za-z0-9_]+.so`. Use only a trusted compiler, PATH, environment, header and matching library; a header is still C input to the compiler. The child has a 60-second timeout.
+- **SHA-256:** Blood's unaudited `std.crypto.Sha256` produces the header, library and generated shim fingerprints in `bloodbridge.json` for reproducibility. These hashes do not authenticate artifacts, protect secrets, or establish that an input library is safe. Verify downloaded release artifacts using an independently trusted SHA-256 implementation before executing them.
+
 ## What is supported?
 
 | Blood C ABI shape | Python | Go |

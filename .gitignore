@@ -2,9 +2,8 @@ __pycache__/
 *.pyc
 /build/
 /dist/
+.blood/
 
 *.egg-info/
-/artwork/.blood/
 /artwork/render-art
 /artwork/bloodbridge-*.svg
-/native/.blood/
